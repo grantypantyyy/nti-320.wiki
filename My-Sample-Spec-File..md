@@ -4,7 +4,7 @@
     Release: 2%{?dist}
     Group: Applications/File
     License: Public Domain
-    Url: http://mama.indstate.edu/users/ice/tree/
+    Url: http://mama.indstate.edu/users/ice/fortunecookie
     Source: ftp://mama.indstate.edu/linux/tree/tree-%{version}.tgz
     Patch1: makeyourluckkeepgoing.patch
     Patch2: focusonyourlongtermgoal.patch
