@@ -13,4 +13,5 @@
     BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
     %description
-    The fortunecookie utility will randomly share wisdom with you in your terminal, much like debug messages.
+    The fortunecookie utility will randomly share wisdom with you in your terminal, 
+    much like debug messages.
