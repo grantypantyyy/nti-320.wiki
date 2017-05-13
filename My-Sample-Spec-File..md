@@ -1,17 +1,29 @@
-    Summary: Randomly shares quotes of wisdom in your terminal
-    Name: fortunecookie
-    Version: 1.9
-    Release: 2%{?dist}
-    Group: Applications/File
-    License: Public Domain
-    Url: http://mama.indstate.edu/users/ice/fortunecookie
-    Source: ftp://mama.indstate.edu/linux/tree/tree-%{version}.tgz
-    Patch1: makeyourluckkeepgoing.patch
-    Patch2: focusonyourlongtermgoal.patch
-    Patch3: thefortuneyouseekisinanothercookie.patch
-    Patch4: ICannotHelpYouImJustaCookie.patch
-    BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
-
+    Name:           hello_plugin.sh
+    Version:        1.0
+    Release:        1%{?dist}
+    Summary:        Says hello maaaaaan
+    Group:          The Awesome Group
+    License:        gnu
+    URL:            https://github.com/grantypantyyy
+    Source0:        hello_plugin.sh-1.0.tar.gz
+    BuildRequires:  bash
+    Requires:       nagios, check_nrpe_plugin
     %description
-    The fortunecookie utility will randomly share wisdom with you in your terminal, 
-    much like debug messages.
+    Prints "Hello!!!" in your terminal.
+    %prep
+    %setup -q
+    %build
+    %install
+    rm -rf %{buildroot}
+    mkdir -p %{buildroot}/usr/lib64/nagios/plugins
+    install -m 0755 %{name} %{buildroot}/usr/lib64/nagios/plugins/%{name}
+    %clean
+    rm -rf %{buildroot}
+    %files
+    /usr/lib64/nagios/plugins/hello_plugin.sh
+    %post
+    sudo chown nagios:nagios /usr/lib64/nagios/plugins/hello_plugin.sh
+    sudo chmod +x /usr/lib64/nagios/plugins/hello_plugin.sh
+    sudo sed -i "215i command[hello_plugin]=\/usr\/lib64\/nagios\/plugins\/hello_plugin.sh -w 66 -c 902" 
+    /etc/nagios/nrpe.cfg
+    %changelog
